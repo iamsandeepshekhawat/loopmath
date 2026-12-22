@@ -122,6 +122,10 @@ def test_the_packaged_rows_price_the_new_models():
         ("claude-sonnet-5-5", 2.00 + 0.10 + 4.00 + 10.00, "2026-11-03"),  # confirmed 2026-11-03, the same rates
         ("claude-haiku-5-5", 0.10 + 0.01 + 0.20 + 0.50, "2026-11-03"),  # confirmed 2026-11-03, the same rates
         ("gpt-6.1-terra", 1.00 + 0.05 + 1.25 + 5.00, "2026-11-03"),  # added 2026-11-03
+        *((name, 4.00 + 0.20 + 8.00 + 20.00, "2026-12-21")
+          for name in ("claude-opus-5-6", "opus-5.6", "opus-5-6", "opus5.6", "claude-opus-5.6")),
+        *((name, 2.00 + 0.10 + 4.00 + 10.00, "2026-12-21")
+          for name in ("claude-sonnet-5-6", "sonnet-5.6", "sonnet-5-6", "sonnet5.6", "claude-sonnet-5.6")),
     ):
         usd, tariff = price_attempt(one, model, AT)
         assert usd == pytest.approx(want), model
