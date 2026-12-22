@@ -72,13 +72,13 @@ def test_the_builder_shows_the_live_beliefs_draws(tmp_path):
 
 @pytest.fixture(scope="module")
 def rescue_off(tmp_path_factory):
-    """The two block fixture with seed 1 on the real application, with no rescue in `config.toml`, and the builder's
+    """The two block fixture with seed 5 on the real application, with no rescue in `config.toml`, and the builder's
     session on its live belief."""
     home = tmp_path_factory.mktemp("rescue-off") / "home"
     app = build({}, home=home)
     home.mkdir(parents=True, exist_ok=True)
     (home / "config.toml").write_text('[rescue]\nkind = "none"\n', encoding="utf-8")
-    assert builders.build_log(testing.a_truth(), Plan(blocks=2, budget={"runs": 40, "usd": 100.0}), 1).put(app.log).ok
+    assert builders.build_log(testing.a_truth(), Plan(blocks=2, budget={"runs": 40, "usd": 100.0}), 5).put(app.log).ok
     given = live(app)
     session, code = build_session(options(), given)
     assert code == 0 and session.rec.rescue.kind == "none"

@@ -181,6 +181,20 @@ cache_write = 4.00
 output = 10.00
 source = "official list, https://platform.claude.com/docs/en/about-claude/pricing, checked 2026-11-03: Claude Sonnet 5.5 at $2 input, $4 1h cache write, $0.10 cache read (0.05x input), $10 output; cache_write is the 1h rate"
 
+["claude-opus-5-6"]
+input = 4.00
+cache_read = 0.20
+cache_write = 8.00
+output = 20.00
+source = "official list, https://platform.claude.com/docs/en/about-claude/pricing, checked 2026-12-21: Claude Opus 5.6 at $4 input, $8 1h cache write, $0.20 cache read (0.05x input), $20 output; cache_write is the 1h rate"
+
+["claude-sonnet-5-6"]
+input = 2.00
+cache_read = 0.10
+cache_write = 4.00
+output = 10.00
+source = "official list, https://platform.claude.com/docs/en/about-claude/pricing, checked 2026-12-21: Claude Sonnet 5.6 at $2 input, $4 1h cache write, $0.10 cache read (0.05x input), $10 output; cache_write is the 1h rate"
+
 ["claude-haiku-5-5"]
 input = 0.10
 cache_read = 0.01
@@ -229,6 +243,13 @@ cache_read = 0.40
 cache_write = 10.00
 output = 40.00
 source = "official list, https://developers.openai.com/api/docs/models/gpt-6.2-astra, checked 2026-11-24: standard tier, $8 input, $0.40 cached input, $10 cache write (30-minute retention; 12-hour retention is $20), $40 output; prompts over 272K input tokens bill more and are priced at this rate (a floor)"
+
+["gpt-6.3-astra"]
+input = 8.00
+cache_read = 0.40
+cache_write = 10.00
+output = 40.00
+source = "official list, https://developers.openai.com/api/docs/models/gpt-6.3-astra, checked 2026-12-21: standard tier, $8 input, $0.40 cached input, $10 cache write (30-minute retention; 12-hour retention is $20), $40 output; prompts over 272K input tokens bill more ($16 input, $0.80 cached input, $60 output) and are priced at this rate (a floor)"
 
 ["gpt-6.2-sol"]
 input = 2.00

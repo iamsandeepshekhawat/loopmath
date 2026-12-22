@@ -136,11 +136,12 @@ def test_load_prices_packaged_table_shape_and_todo_count():
     # The authoritative table, five OpenCode-observed entries, the rows
     # checked on the provider pages on 2026-09-23, gpt-6.1-sol (2026-10-12) and
     # the Claude 5.5 rows and gpt-6.1-terra (2026-11-03), claude-fable-5-2
-    # (2026-11-16) and gpt-6.2-astra and gpt-6.2-sol (2026-11-24): 34 entries,
-    # 5 still flagged todo (the placeholder section), and the canonical short
-    # name resolves to the full-name table entry.
+    # (2026-11-16), gpt-6.2-astra and gpt-6.2-sol (2026-11-24) and
+    # gpt-6.3-astra, claude-opus-5-6 and claude-sonnet-5-6 (2026-12-21):
+    # 37 entries, 5 still flagged todo (the placeholder section), and the
+    # canonical short name resolves to the full-name table entry.
     table = load_prices()
-    assert len(table.rates) == 34
+    assert len(table.rates) == 37
     assert len(table.todo) == 5
 
     rates = table.rate("opus-5")
