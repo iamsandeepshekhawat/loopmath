@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.4 (2026-12-23)
+
+- The price table has `claude-opus-5-6`, `claude-sonnet-5-6` and `gpt-6.3-astra`, from the official price lists. Runs of these models that recorded tokens and no dollars now get dollars, and plans use their prices. `loopmath self prices` checks the table in use.
+- The short names of the two Claude models are read too, such as `opus-5.6` and `sonnet-5.6`.
+- An experiment that is already running warns that the price table changed. Dollars already paid stay as they are.
+
 ## 0.5.3 (2026-12-03)
 
 - When choosing among positive gains whose scores tie or differ by at most one part in a billion relative to the best score, `next` and new adaptive frontiers use a fixed order. Lower planned cost comes first. For equal costs, native planning uses the setting, block length, composition and seeded task order. Adaptive frontiers use the setting, block length and task order.
